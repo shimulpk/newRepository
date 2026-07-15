@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LoginRequest } from '../../authmodels/auth.model';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-login',
@@ -20,7 +21,10 @@ export class Login {
   loading = false;
   errorMessage: string | null = null;
 
-  constructor(private auth: AuthService, private router: Router) { }
+  constructor(private auth: AuthService,
+     private router: Router,
+     private cdr:ChangeDetectorRef
+    ) { }
 
 
   login(): void {
@@ -30,7 +34,9 @@ export class Login {
     this.auth.login(this.dto).subscribe({
       next: () => {
         this.loading = false;
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['/buyers']);
+
+        this.cdr.markForCheck();
       },
       error: (err) => {
         this.loading = false;

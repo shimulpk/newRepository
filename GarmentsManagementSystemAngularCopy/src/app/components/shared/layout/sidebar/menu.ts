@@ -424,5 +424,27 @@ export const MENU: MenuItem[] = [
 
     ]
 
-  }
+  },
+
+{
+    title: 'User Management',
+    icon: 'bi bi-people-fill',
+    expanded: false,
+    children: [
+
+        {
+            title: 'User Registration',
+            icon: 'bi bi-person-plus',
+            route: '/users/add'
+        },
+
+        {
+            title: 'User List',
+            icon: 'bi bi-card-list',
+            route: '/users'
+        }
+
+    ]
+},
+
 ]

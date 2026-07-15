@@ -195,6 +195,20 @@ export const routes: Routes = [
 },
 
 {
+    path: 'users',
+    loadChildren: () =>
+        import('./components/features/user/routes/user.routes')
+            .then(m => m.USER_ROUTES)
+},
+
+{
+    path: '',
+    loadChildren: () =>
+        import('./components/auth/routes/auth.routes')
+            .then(m => m.AUTH_ROUTES)
+},
+
+{
     path: '**',
     redirectTo: 'buyers'
   },

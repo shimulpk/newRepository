@@ -18,4 +18,5 @@ public class UserRequestDto {
     private Role role;
 
     private Boolean active;
+
 }
